@@ -15,6 +15,7 @@ BACKEND_PATH = Path(__file__).resolve().parents[3]
 STORAGE_ROOT = BACKEND_PATH / "storage"
 EVIDENCE_ROOT = STORAGE_ROOT / "audio_evidence"
 EVIDENCE_ROOT.mkdir(parents=True, exist_ok=True)
+VIDEO_EVIDENCE_ROOT = STORAGE_ROOT / "video_evidence"
 DATABASE_PATH = STORAGE_ROOT / "audio_forensics.db"
 KNOWN_TEST_EVIDENCE_ANNOTATIONS = {
     "689b96d4-ca14-4627-a03d-92703672f57c": {
@@ -56,6 +57,7 @@ def _database_connection() -> sqlite3.Connection:
 
 def _initialize_database() -> None:
     EVIDENCE_ROOT.mkdir(parents=True, exist_ok=True)
+    VIDEO_EVIDENCE_ROOT.mkdir(parents=True, exist_ok=True)
     with _database_connection() as connection:
         connection.executescript(
             """
@@ -99,6 +101,31 @@ def _initialize_database() -> None:
                 FOREIGN KEY (evidence_id) REFERENCES evidence(evidence_id)
             );
 
+            CREATE TABLE IF NOT EXISTS video_evidence (
+                evidence_id TEXT PRIMARY KEY,
+                integration_id TEXT NOT NULL UNIQUE,
+                original_filename TEXT NOT NULL,
+                sha256 TEXT NOT NULL,
+                upload_timestamp TEXT NOT NULL,
+                original_path TEXT NOT NULL,
+                file_size_bytes INTEGER NOT NULL,
+                metadata_json TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS integrated_analyses (
+                integration_id TEXT PRIMARY KEY,
+                video_evidence_id TEXT NOT NULL,
+                audio_evidence_id TEXT,
+                status TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (video_evidence_id)
+                    REFERENCES video_evidence(evidence_id),
+                FOREIGN KEY (audio_evidence_id)
+                    REFERENCES evidence(evidence_id)
+            );
             """
         )
 

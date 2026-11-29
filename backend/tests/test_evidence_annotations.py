@@ -19,6 +19,9 @@ def test_annotation_is_visible_on_retrieved_analysis(monkeypatch, tmp_path) -> N
     analysis_id = str(uuid.uuid4())
     monkeypatch.setattr(audio_forensics, "DATABASE_PATH", tmp_path / "forensics.db")
     monkeypatch.setattr(audio_forensics, "EVIDENCE_ROOT", tmp_path / "audio")
+    monkeypatch.setattr(
+        audio_forensics, "VIDEO_EVIDENCE_ROOT", tmp_path / "video"
+    )
     audio_forensics._initialize_database()
 
     metadata = {
@@ -139,6 +142,9 @@ def test_migration_marks_every_verified_copy_of_known_fixture(
     evidence_root = tmp_path / "audio"
     monkeypatch.setattr(audio_forensics, "DATABASE_PATH", database_path)
     monkeypatch.setattr(audio_forensics, "EVIDENCE_ROOT", evidence_root)
+    monkeypatch.setattr(
+        audio_forensics, "VIDEO_EVIDENCE_ROOT", tmp_path / "video"
+    )
     audio_forensics._initialize_database()
 
     wav_bytes = BytesIO()
@@ -230,6 +236,9 @@ def test_malformed_legacy_metadata_is_handled_without_crashing(
     analysis_id = str(uuid.uuid4())
     monkeypatch.setattr(audio_forensics, "DATABASE_PATH", tmp_path / "legacy.db")
     monkeypatch.setattr(audio_forensics, "EVIDENCE_ROOT", tmp_path / "audio")
+    monkeypatch.setattr(
+        audio_forensics, "VIDEO_EVIDENCE_ROOT", tmp_path / "video"
+    )
     audio_forensics._initialize_database()
     with audio_forensics._database_connection() as connection:
         connection.execute(
@@ -267,6 +276,9 @@ def test_legacy_registered_evidence_can_retrieve_existing_artifacts_without_anal
     report_root.mkdir()
     monkeypatch.setattr(audio_forensics, "DATABASE_PATH", tmp_path / "legacy.db")
     monkeypatch.setattr(audio_forensics, "EVIDENCE_ROOT", evidence_root)
+    monkeypatch.setattr(
+        audio_forensics, "VIDEO_EVIDENCE_ROOT", tmp_path / "video"
+    )
     monkeypatch.setattr("app.routers.audio.EVIDENCE_ROOT", evidence_root)
     monkeypatch.setattr("app.routers.audio.REPORT_ROOT", report_root)
     audio_forensics._initialize_database()

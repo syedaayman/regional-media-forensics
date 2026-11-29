@@ -351,9 +351,13 @@ def test_complete_analysis_workflow_and_report(monkeypatch, tmp_path) -> None:
     )
 
     test_evidence_root = tmp_path / "audio_evidence"
+    test_video_evidence_root = tmp_path / "video_evidence"
     test_database_path = tmp_path / "audio_forensics.db"
     test_report_root = tmp_path / "reports"
     monkeypatch.setattr(audio_forensics, "EVIDENCE_ROOT", test_evidence_root)
+    monkeypatch.setattr(
+        audio_forensics, "VIDEO_EVIDENCE_ROOT", test_video_evidence_root
+    )
     monkeypatch.setattr(audio_forensics, "DATABASE_PATH", test_database_path)
     monkeypatch.setattr("app.routers.audio.EVIDENCE_ROOT", test_evidence_root)
     monkeypatch.setattr(forensic_report, "REPORT_ROOT", test_report_root)
