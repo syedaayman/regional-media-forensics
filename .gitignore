@@ -1,21 +1,91 @@
-# Python
+
+# Python virtual environments
+.venv/
+.venv_asr/
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
+
+# Model files
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python environments
 .venv/
+.venv_asr/
 venv/
 
-# Node
-node_modules/
-dist/
+# Python cache
+__pycache__/
+*.py[cod]
 
-# Local environment files
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+
+# Playwright generated files
+backend/.playwright-data/
+frontend/test-results/
+
+# Environment files
 .env
 .env.*
 !.env.example
+!.env.production.example
 
-# Editor and operating system files
+# IDE
 .vscode/
-.DS_Store
-Thumbs.db
+.idea/
+
+# Logs
 *.log
+
+# Downloaded models (if this contains downloaded model files)
+IndicTTS-Download/
+
+
+# Runtime data and generated files
+storage/
+IndicTTS-Download/
+
+# Virtual environments
+.venv/
+.venv_asr/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+
+# Playwright
+backend/.playwright-data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# IDE
+.vscode/
+.idea/
